@@ -1,0 +1,51 @@
+
+# Configuration for Wind Energy Prediction System
+
+api:
+  open_meteo:
+    base_url: "https://api.open-meteo.com/v1"
+    forecast_endpoint: "forecast"
+    timeout: 30
+    retry_attempts: 3
+
+prediction:
+  forecast_days: 7
+  forecast_hours: 168
+  hourly_variables:
+    - "wind_speed_10m"
+    - "wind_speed_80m"
+    - "wind_speed_120m"
+    - "wind_speed_180m"
+    - "wind_direction_10m"
+    - "wind_direction_80m"
+    - "wind_direction_120m"
+    - "wind_direction_180m"
+    - "temperature_2m"
+    - "relative_humidity_2m"
+    - "pressure_msl"
+    - "cloud_cover"
+
+turbine_defaults:
+  cut_in_speed: 3.0
+  rated_speed: 12.0
+  cut_out_speed: 25.0
+  rated_power: 2.5
+  rotor_diameter: 96.0
+  hub_height: 80.0
+
+data_processing:
+  normalization: "standardization"
+  missing_value_handling: "interpolation"
+  outlier_detection: "zscore"
+  outlier_threshold: 3.0
+
+uncertainty:
+  confidence_level: 0.95
+  quantile_lower: 0.05
+  quantile_upper: 0.95
+
+output:
+  csv_format: "standard"
+  include_metadata: true
+  decimal_places: 3
+  timezone: "UTC"
